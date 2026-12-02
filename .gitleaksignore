@@ -1,0 +1,10 @@
+# Falsos positivos revisados a mano (2-dic): el registro de tccd de la prueba V0 trae «function=TCCAccessRequest»,
+# que la regla generic-api-key confunde con una llave. No hay llaves en ese archivo.
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:9
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:24
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:26
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:40
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:43
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:44
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:74
+180de1329c6ac4e26d24c2c14c2e226e8f94cc65:prueba-v0/evidencia/tcc-2dic.txt:generic-api-key:79

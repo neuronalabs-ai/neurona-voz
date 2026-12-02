@@ -1,0 +1,83 @@
+# Registro de tccd (log show), 2-dic-2026. Pedido de micrófono y reconocimiento de voz de la mini-app de prueba.
+## A) Lanzada directo como hija de la terminal (pid 16702): el responsable es la Terminal
+Timestamp               Ty Process[PID:TID]
+2026-12-02 15:53:35.514 Df tccd[488:2087fa7] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=16702.1, attribution={responsible={TCCDProcess: identifier=com.apple.Terminal, pid=542, auid=501, euid=501, responsible_path=/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal, binary_path=/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal}, requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=16702, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v
+2026-12-02 15:53:35.524 Df tccd[488:2087cac] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=16702.2, attribution={responsible={TCCDProcess: identifier=com.apple.Terminal, pid=542, auid=501, euid=501, responsible_path=/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal, binary_path=/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal}, requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=16702, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v
+
+## B) Lanzada con open -g por LaunchServices (pid 17562): el responsable es la propia mini-app; la Mac pregunta y alguien da Permitir
+2026-12-02 15:54:36.222 I  NeuronaVozPrueba[17562:20897b1] [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd: request: msgID=17562.1, function=TCCAccessRequest, service=kTCCServiceMicrophone,
+2026-12-02 15:54:36.222 Df tccd[488:2088ff1] [com.apple.TCC:access] REQUEST: tccd_uid=501, sender_pid=17562, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=17562.1
+2026-12-02 15:54:36.222 I  tccd[488:2088ff1] [com.apple.TCC:access] REQUEST_MSG: msgID=17562.1, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={NULL}
+	TCCD_MSG_ID="17562.1"
+	background_session=false
+}
+2026-12-02 15:54:36.223 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_CTX: msgID=17562.1, function=<private>, service=kTCCServiceMicrophone, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-02 15:54:36.223 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=17562.1, attribution={requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, },
+2026-12-02 15:54:36.226 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=17562.1, subject=dev.neuronalabs.voz-prueba-v0,
+2026-12-02 15:54:36.228 I  tccd[488:2088ff1] [com.apple.TCC:access] Handling access request to kTCCServiceMicrophone, from Sub:{dev.neuronalabs.voz-prueba-v0}Resp:{TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, ReqResult(Auth Right: Unknown (None), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-02 15:54:36.228 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_RESULT: msgID=17562.1, authValue=1, authReason=0, authVersion=1, desired_auth=0, error=(null),
+2026-12-02 15:54:36.228 Df tccd[488:2088ff1] [com.apple.TCC:access] REPLY: (501) function=TCCAccessRequest, msgID=17562.1
+2026-12-02 15:54:36.231 I  NeuronaVozPrueba[17562:20897b1] [com.apple.TCC:access] SEND: 0/7 synchronous to com.apple.tccd: request: msgID=17562.2, function=TCCAccessRequest, service=kTCCServiceSpeechRecognition,
+2026-12-02 15:54:36.232 Df tccd[488:2088ff1] [com.apple.TCC:access] REQUEST: tccd_uid=501, sender_pid=17562, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=17562.2
+2026-12-02 15:54:36.232 I  tccd[488:2088ff1] [com.apple.TCC:access] REQUEST_MSG: msgID=17562.2, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceSpeechRecognition"
+	function="TCCAccessRequest"
+	preflight=true
+	target_token={NULL}
+	TCCD_MSG_ID="17562.2"
+	background_session=false
+}
+2026-12-02 15:54:36.232 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_CTX: msgID=17562.2, function=<private>, service=kTCCServiceSpeechRecognition, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-02 15:54:36.232 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=17562.2, attribution={requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, },
+2026-12-02 15:54:36.233 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=17562.2, subject=dev.neuronalabs.voz-prueba-v0,
+2026-12-02 15:54:36.234 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_RESULT: msgID=17562.2, authValue=1, authReason=0, authVersion=1, desired_auth=0, error=(null),
+2026-12-02 15:54:36.234 Df tccd[488:2088ff1] [com.apple.TCC:access] REPLY: (501) function=TCCAccessRequest, msgID=17562.2
+2026-12-02 15:54:37.001 I  NeuronaVozPrueba[17562:20897bd] [com.apple.TCC:access] SEND: 0/7 asynchronous to com.apple.tccd: request: msgID=17562.4, function=TCCAccessRequest, service=kTCCServiceMicrophone,
+2026-12-02 15:54:37.001 I  NeuronaVozPrueba[17562:20897bb] [com.apple.TCC:access] SEND: 0/7 asynchronous to com.apple.tccd: request: msgID=17562.5, function=TCCAccessRequest, service=kTCCServiceSpeechRecognition,
+2026-12-02 15:54:37.001 Df tccd[488:2088ff1] [com.apple.TCC:access] REQUEST: tccd_uid=501, sender_pid=17562, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=17562.4
+2026-12-02 15:54:37.001 Df tccd[488:20897a9] [com.apple.TCC:access] REQUEST: tccd_uid=501, sender_pid=17562, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=17562.5
+2026-12-02 15:54:37.001 I  tccd[488:2088ff1] [com.apple.TCC:access] REQUEST_MSG: msgID=17562.4, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceMicrophone"
+	function="TCCAccessRequest"
+	preflight=false
+	target_token={NULL}
+	TCCD_MSG_ID="17562.4"
+	background_session=false
+}
+2026-12-02 15:54:37.001 I  tccd[488:20897a9] [com.apple.TCC:access] REQUEST_MSG: msgID=17562.5, msg={
+	require_purpose=<xpc_null>
+	service="kTCCServiceSpeechRecognition"
+	function="TCCAccessRequest"
+	preflight=false
+	target_token={NULL}
+	TCCD_MSG_ID="17562.5"
+	background_session=false
+}
+2026-12-02 15:54:37.002 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_CTX: msgID=17562.4, function=<private>, service=kTCCServiceMicrophone, preflight=no, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-02 15:54:37.002 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_CTX: msgID=17562.5, function=<private>, service=kTCCServiceSpeechRecognition, preflight=no, query=1, client_dict=(null), daemon_dict=<private>
+2026-12-02 15:54:37.002 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=17562.5, attribution={requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, },
+2026-12-02 15:54:37.002 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_ATTRIBUTION: msgID=17562.4, attribution={requesting={TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, },
+2026-12-02 15:54:37.003 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=17562.4, subject=dev.neuronalabs.voz-prueba-v0,
+2026-12-02 15:54:37.003 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_SUBJECT: msgID=17562.5, subject=dev.neuronalabs.voz-prueba-v0,
+2026-12-02 15:54:37.004 I  tccd[488:2088ff1] [com.apple.TCC:access] Handling access request to kTCCServiceMicrophone, from Sub:{dev.neuronalabs.voz-prueba-v0}Resp:{TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba}, ReqResult(Auth Right: Unknown (None), promptType: 1,DB Action:None, UpdateVerifierData)
+2026-12-02 15:54:37.004 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=17562.5, service=kTCCServiceSpeechRecognition, subject=Sub:{dev.neuronalabs.voz-prueba-v0}Resp:{TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba},
+2026-12-02 15:54:37.005 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=17562.4, service=kTCCServiceMicrophone, subject=Sub:{dev.neuronalabs.voz-prueba-v0}Resp:{TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba},
+2026-12-02 15:55:27.878 Df tccd[488:2088ff1] [com.apple.TCC:access] AUTHREQ_RESULT: msgID=17562.4, authValue=2, authReason=2, authVersion=1, desired_auth=0, error=(null),
+2026-12-02 15:55:27.878 I  tccd[488:2088ff1] [com.apple.TCC:access] signaling prompting semaphore for msgID=17562.4
+2026-12-02 15:55:27.878 Df tccd[488:2088ff1] [com.apple.TCC:access] REPLY: (501) function=TCCAccessRequest, msgID=17562.4
+2026-12-02 15:55:27.879 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_CTX: msgID=17562.5, function=<private>, service=kTCCServiceSpeechRecognition, preflight=no, query=2, client_dict=(null), daemon_dict=<private>
+2026-12-02 15:55:27.888 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_PROMPTING: msgID=17562.5, service=kTCCServiceSpeechRecognition, subject=Sub:{dev.neuronalabs.voz-prueba-v0}Resp:{TCCDProcess: identifier=NeuronaVozPrueba, pid=17562, auid=501, euid=501, binary_path=~/Development/neurona-voz/prueba-v0/build/NeuronaVozPrueba.app/Contents/MacOS/NeuronaVozPrueba},
+2026-12-02 15:55:31.295 Df tccd[488:20897a9] [com.apple.TCC:access] AUTHREQ_RESULT: msgID=17562.5, authValue=2, authReason=2, authVersion=1, desired_auth=0, error=(null),
+2026-12-02 15:55:31.295 I  tccd[488:20897a9] [com.apple.TCC:access] signaling prompting semaphore for msgID=17562.5
+2026-12-02 15:55:31.295 Df tccd[488:20897a9] [com.apple.TCC:access] REPLY: (501) function=TCCAccessRequest, msgID=17562.5
+
+## C) Fila en la base de permisos del usuario (TCC.db, solo lectura)
+kTCCServiceMicrophone|dev.neuronalabs.voz-prueba-v0|0|2|2|2026-12-02 15:55:27|FADE0C0000000028000000010000000800000014F3DF085B94B115A72B89D56875CB4A0A874EE5AB
+kTCCServiceSpeechRecognition|dev.neuronalabs.voz-prueba-v0|0|2|2|2026-12-02 15:55:31|FADE0C0000000028000000010000000800000014F3DF085B94B115A72B89D56875CB4A0A874EE5AB

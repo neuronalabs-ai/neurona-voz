@@ -1,0 +1,20 @@
+{
+  "name": "neurona-voz",
+  "version": "0.1.0",
+  "description": "Voz en vivo de Neurona (Mac): «Oye Nuri», llamada con Gemini Live y pastilla. Basado en Jarvis (AGPL-3.0).",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node pruebas/correr.mjs",
+    "construir": "./ayudante-mac/construir.sh",
+    "despertar": "node pruebas/despertar/probar.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.6.1"
+  },
+  "devDependencies": {
+    "zod": "4.6.7"
+  }
+}

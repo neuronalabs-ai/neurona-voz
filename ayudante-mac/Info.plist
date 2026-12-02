@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Neurona Voz</string>
+  <key>CFBundleDisplayName</key><string>Neurona Voz</string>
+  <key>CFBundleIdentifier</key><string>ai.neuronalabs.voz</string>
+  <key>CFBundleVersion</key><string>0.1.0</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleExecutable</key><string>NeuronaVoz</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSMicrophoneUsageDescription</key><string>Neurona Voz escucha «Oye Nuri» («Hey Nuri») dentro de tu Mac y, durante una llamada de voz, manda tu voz a Google para platicar con Nuri. / Neurona Voice listens for “Hey Nuri” on your Mac and, during a voice call, sends your voice to Google to talk with Nuri.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Neurona Voz reconoce «Oye Nuri» («Hey Nuri») dentro de tu Mac, sin mandar nada a internet. / Neurona Voice recognizes “Hey Nuri” on your Mac, without sending anything to the internet.</string>
+</dict>
+</plist>

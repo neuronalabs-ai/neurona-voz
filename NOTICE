@@ -1,0 +1,26 @@
+Neurona Voz
+Voz en vivo de Neurona para Mac: «Oye Nuri», llamada con Gemini Live y pastilla.
+
+Este programa es una obra derivada de Jarvis y se distribuye bajo la GNU Affero General Public License,
+versión 3 (AGPL-3.0-only), igual que el original. El texto completo está en LICENSE.
+
+Obra original
+  Jarvis · https://github.com/EricTechPro/jarvis (commit af7465f849d64f9bfffef4519e50ca0d4670e23e, 27-nov-2026)
+  Hecho por Eric Tech, a partir de Roamies (https://github.com/KenKaiii/Roamies) de Ken Kai.
+  «Modified by Eric Tech, 2026-11-22: renamed, second brain, updater off» (README de Jarvis).
+
+Modificado por Neurona Labs, 2-dic-2026
+  - Ayudante de voz de Mac (ayudante-mac/): «Oye Nuri» en español (saludos en español, sin acentos ni
+    mayúsculas, formas que escribe la Mac para «Nuri»), --wake-name, la pastilla (neurona.swift) y las órdenes
+    nuevas (pastilla, pastilla_estado, voz, ping, permisos, pedir_permisos, pastilla_sonando).
+  - Núcleo (nucleo/): livebrain.mjs y livecall.mjs solo cambian de dónde toman sus herramientas y su registro;
+    wakename.mjs usa Nuri por defecto. Nuevos: voz.mjs (une todo y cuelga solo), miniapp.mjs, arrancar.mjs,
+    herramientas.mjs y reglas.md.
+  - Pastilla (pastilla/): index.html nuevo; voice-out.js sin cambios.
+  - Pruebas de Jarvis adaptadas (pruebas/jarvis/) y pruebas nuevas (pruebas/).
+  Cada archivo de Jarvis entró primero sin cambios (commit «Copia sin cambios de las piezas de voz de Jarvis»):
+  `git diff a8395ae -- <archivo>` muestra exactamente qué cambió.
+
+Componentes de terceros
+  @google/genai 3.6.1 (Google) · Apache-2.0 · la conexión con Gemini Live. Se instala con npm; no va en este repo.
+  zod 4.6.7 · MIT · solo para las pruebas traídas de Jarvis.

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Neurona Voz · la pastilla. Suena la voz de la llamada (voice-out.js, el reproductor de Jarvis, sin cambios) y
+     enseña el estado. Siempre visible mientras el micrófono está abierto hacia Google. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurona Voz</title>
+<style>
+  :root { --fondo: rgba(22, 24, 30, 0.92); --texto: #f2f3f5; --suave: #a9adb8; --punto: #5ad19a; --rojo: #e5484d; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; -webkit-user-select: none; cursor: default; }
+  body { font: 13px/1.25 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--texto); }
+  .pastilla { box-sizing: border-box; height: 64px; margin: 0; padding: 0 10px 0 16px; border-radius: 32px; background: var(--fondo);
+    display: flex; align-items: center; gap: 12px; }
+  .punto { width: 12px; height: 12px; border-radius: 50%; background: var(--punto); flex: none; transition: transform 80ms linear, background 200ms; }
+  .pastilla[data-estado="pensando"] .punto { background: #f0b429; }
+  .pastilla[data-estado="conectando"] .punto { background: var(--suave); }
+  .textos { flex: 1; min-width: 0; }
+  .estado { font-weight: 600; }
+  .nota { color: var(--suave); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { flex: none; border: 0; border-radius: 22px; padding: 10px 14px; background: var(--rojo); color: #fff; font: 600 13px -apple-system, sans-serif; cursor: pointer; }
+  button:active { filter: brightness(0.9); }
+</style>
+</head>
+<body>
+<div class="pastilla" id="p" data-estado="conectando">
+  <div class="punto" id="punto"></div>
+  <div class="textos">
+    <div class="estado" id="estado">Conectando…</div>
+    <div class="nota" id="nota">Tu voz viaja a Google mientras la llamada está abierta</div>
+  </div>
+  <button id="colgar" type="button">Colgar</button>
+</div>
+<script>window.Jarvis = {};</script>
+<script src="voice-out.js"></script>
+<script>
+(() => {
+  const NOMBRES = { conectando: 'Conectando…', listening: 'Te escucho', escuchando: 'Te escucho', thinking: 'Pensando…',
+    pensando: 'Pensando…', speaking: 'Hablando', hablando: 'Hablando', closed: 'Llamada terminada' };
+  const p = document.getElementById('p'), estado = document.getElementById('estado'), nota = document.getElementById('nota');
+  const punto = document.getElementById('punto');
+  const avisar = (s) => { try { window.webkit.messageHandlers.neurona.postMessage(s); } catch { /* fuera de la mini-app */ } };
+  window.neurona = {
+    estado(m) {
+      p.dataset.estado = m.estado;
+      estado.textContent = m.etiqueta || (NOMBRES[m.estado] ?? m.estado);
+      if (m.texto) nota.textContent = m.texto;
+      if (m.boton) document.getElementById('colgar').textContent = m.boton; // en el idioma de la persona
+    },
+    voz(m) { window.Jarvis.voiceOut.handle(m); },
+  };
+  document.getElementById('colgar').addEventListener('click', () => avisar('colgar'));
+  // El punto late con la voz que suena.
+  const latir = () => { const v = window.Jarvis.voiceOut.level(); punto.style.transform = `scale(${1 + v * 0.8})`; requestAnimationFrame(latir); };
+  requestAnimationFrame(latir);
+  window.Jarvis.voiceOut.warm();
+  avisar('lista');
+})();
+</script>
+</body>
+</html>
