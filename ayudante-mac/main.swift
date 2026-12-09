@@ -485,7 +485,9 @@ enum WakeWord {
     // Neurona: other spellings the recogniser writes for a short name, taken as the name itself (a short name allows
     // no edits). Only ones seen in tests with Spanish voices, and never a common word that could follow a greeting.
     // «Hey Nuri» with the English recogniser is often written «Hey Muri», «Hey Luri» or «Hey Nori» (pruebas/despertar, 2-dic).
-    static let spellings: [String: Set<String>] = ["nuri": ["muri", "luri", "nori"]]
+    // Mi Neurona (Federico, 9-dic): «Oye Axon» / «Hey Axon». La Mac en español lo escribe «Jackson» (también lo hizo su
+    // dictado) y a veces «Aon» (pruebas/despertar, 2-dic); «Acson», «Akson» y «Jaxon» suenan igual. Solo para Axon.
+    static let spellings: [String: Set<String>] = ["nuri": ["muri", "luri", "nori"], "axon": ["jackson", "jaxon", "aon", "acson", "akson"]]
     // Neurona: greeting and name heard as ONE word, taken as the whole phrase. Only ones seen in tests: the English
     // recogniser writes «Hey Nuri» as «Hainery», «Hanery», «Henery» or «Henuri» (pruebas/despertar, 2-dic). Never a word
     // people say: «Henry» (a name) and «Hangry» were heard too and are left out on purpose.
@@ -1566,8 +1568,23 @@ if args.contains("--test-wake") {
     check("Nuri, ven acá", nil) // the name alone, without a greeting
     check("Entonces yo le dije oye Nuri", nil)
     check("Ok, Nuri me gusta como nombre", nil)
+    // Mi Neurona: «Oye Axon» / «Hey Axon» y lo que la Mac escribe para «Axon».
+    named(true, "Axon")
+    check("Oye Axon, ¿qué tengo hoy?", "qué tengo hoy?")
+    check("Hey Axon, open Mail", "open Mail")
+    check("Oye Axón", "")
+    check("Oye Jackson, ¿qué tengo hoy?", "qué tengo hoy?")
+    check("Hey Jackson, what's on today?", "what's on today?")
+    check("Oye Acson, abre notas", "abre notas")
+    check("Hey Akson", "")
+    check("Oye Aon, busca mis pendientes", "busca mis pendientes")
+    check("Oye Jaxon", "")
+    check("Jackson vino ayer", nil) // the name alone, without a greeting
+    check("Oye, la acción subió", nil)
+    check("Oye Nuri", nil) // the spellings belong to each name
     named(true, "Jarvis")
     check("Oye Muri, abre notas", nil) // the spellings belong to Nuri only
+    check("Oye Jackson, abre notas", nil) // and Axon's to Axon only
     check("Hanery, read me my agenda.", nil)
     check("Oye Jarvis, abre notas", "abre notas")
     exit(bad == 0 ? 0 : 1)

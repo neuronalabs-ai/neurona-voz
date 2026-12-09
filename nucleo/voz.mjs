@@ -26,9 +26,9 @@ export const TOPE_DIA_MS = 60 * 60_000; // todas las del día: 60 min
 // Los avisos en español (livecall.mjs los trae en inglés y ofreciendo el modo «Classic», que aquí no existe).
 export const AVISOS = {
   key: 'La llave de Gemini no sirvió. Revísala en Ajustes › Voz en vivo.',
-  quota: 'Gemini no tiene saldo o cupo ahora. Revisa tu cuenta de Google.',
+  quota: 'Gemini cortó: tu cuenta de Google llegó a su límite de saldo o cupo. Cuando Google lo permita, di «Oye» y mi nombre y seguimos.',
   network: 'No pude conectar con Gemini. Revisa el internet.',
-  dropped: 'Se cortó la llamada con Gemini.',
+  dropped: 'Gemini cortó la llamada, por su límite de tiempo o por la conexión. Di «Oye» y mi nombre para seguir.',
   mic: 'No pude usar el micrófono para la llamada.',
   mic_permission: 'La Mac no deja usar el micrófono. Permite «Neurona Voz» en Ajustes del Sistema › Privacidad › Micrófono.',
   tope_llamada: 'Colgué: la llamada llegó a su tope de minutos. Di «Oye» y mi nombre para seguir.',
@@ -37,9 +37,9 @@ export const AVISOS = {
 // Lo mismo en inglés, para quien eligió inglés en Neurona (decisión del 2-dic: la voz en el idioma de la persona).
 export const AVISOS_EN = {
   key: 'Your Gemini key didn\'t work. Check it in Settings › Live voice.',
-  quota: 'Gemini has no balance or quota right now. Check your Google account.',
+  quota: 'Gemini cut the call: your Google account hit its balance or quota limit. When Google allows it, say “Hey” and my name and we\'ll pick up.',
   network: 'I couldn\'t reach Gemini. Check your internet.',
-  dropped: 'The call with Gemini dropped.',
+  dropped: 'Gemini ended the call, because of its time limit or the connection. Say “Hey” and my name to keep going.',
   mic: 'I couldn\'t use the microphone for the call.',
   mic_permission: 'Your Mac won\'t let me use the microphone. Allow “Neurona Voz” in System Settings › Privacy › Microphone.',
   tope_llamada: 'I hung up: the call reached its minute limit. Say “Hey” and my name to keep going.',
