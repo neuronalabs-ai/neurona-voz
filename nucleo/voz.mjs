@@ -112,7 +112,7 @@ export function createVoz({
   const colgar = herramienta({
     nombre: 'colgar',
     descripcion: 'Cuelga la llamada. Úsala cuando la persona se despide o dice que ya es todo (por ejemplo «gracias, es todo», «eso es todo», «adiós»). Primero despídete en una frase corta.',
-    ejecutar: async () => { colgarDesde = ahora(); return 'La llamada se cuelga en cuanto termines de despedirte.'; },
+    ejecutar: async () => { colgarDesde = ahora(); return 'Colgando. Ya te despediste: no digas nada más.'; },
   });
   const todas = [...herramientas, colgar];
   const lentas = new Set(todas.filter((t) => t.lenta).map((t) => t.name));
