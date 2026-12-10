@@ -322,4 +322,22 @@ const armar = (mas = {}) => {
   assert.equal(g.calls.length, 1, 'apagada no vuelve a llamar');
 }
 
+{ // Las reglas de la voz (nucleo/reglas.md): todo va al cerebro, la ficha es solo la agenda y el nombre es una plantilla.
+  const { readFileSync } = await import('node:fs');
+  const reglas = readFileSync(new URL('../nucleo/reglas.md', import.meta.url), 'utf8');
+  assert.match(reglas, /\{\{NOMBRE\}\}/, 'el nombre viene de la configuración');
+  assert.match(reglas, /\{\{IDIOMA\}\}/);
+  assert.doesNotMatch(reglas, /axon|jackson/i, 'sin nombres propios de nadie');
+  assert.doesNotMatch(reglas, /Tú eres solo la voz/, 'la regla vieja que la hacía contestar sola');
+  assert.match(reglas, /Todo lo que la persona pida o pregunte va a tu cerebro/);
+  assert.match(reglas, /Nunca digas que no puedes algo/);
+  assert.match(reglas, /Solo la agenda de hoy[^\n]*`ficha`/);
+  assert.match(reglas, /NO es una orden: no la encargues/);
+  assert.match(reglas, /Tú nunca apruebas nada/);
+  assert.match(reglas, /Mandar, pagar, borrar o publicar algo: siempre `consultar`/);
+  assert.match(reglas, /No prometas avisarle cuando termine/);
+  assert.match(reglas, /para que se entienda solo/);
+  for (const b of ['consultar', 'encargar', 'estado', 'ficha', 'colgar']) assert.match(reglas, new RegExp(`\`${b}\``), b);
+}
+
 console.log('voz tests: passed');
